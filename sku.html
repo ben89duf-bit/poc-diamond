@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<title>SKU par fournisseur – Diamond</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Liste des SKU avec leurs fournisseurs et leurs prix unitaires.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 3h12l5 7-11 12L1 10z' fill='%2323b47e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="band">
+  <a class="logo" href="index.html">
+    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M6 3h12l5 7-11 12L1 10z" fill="currentColor"/></svg>
+    Diamond
+  </a>
+  <nav aria-label="Navigation principale">
+    <a href="index.html">Soumissions</a>
+    <a href="sku.html" aria-current="page">SKU</a>
+  </nav>
+</header>
+
+<main class="catalogue band">
+  <svg class="gem" viewBox="0 0 600 520" aria-hidden="true">
+    <path d="M150 0H300L200 170H0z" fill="#d9fbe7"/>
+    <path d="M300 0L200 170H400z" fill="#f1fff7"/>
+    <path d="M300 0H450L600 170H400z" fill="#8fe6b8"/>
+    <path d="M0 170H200L300 520z" fill="#9aecc0"/>
+    <path d="M200 170H400L300 520z" fill="#74d8a4"/>
+    <path d="M400 170H600L300 520z" fill="#4cbd86"/>
+  </svg>
+  <div class="intro">
+    <h1>SKU par fournisseur</h1>
+    <p>Un même SKU peut avoir plusieurs fournisseurs, chacun avec son prix unitaire. Le prix le plus bas est marqué.</p>
+  </div>
+
+  <form class="app" id="formulaire" novalidate>
+    <h2 id="titre-form">Ajouter un SKU</h2>
+    <label for="sku">SKU</label>
+    <input id="sku" autocomplete="off" autocapitalize="characters" maxlength="40" list="liste-sku">
+    <datalist id="liste-sku"></datalist>
+    <label for="description">Description <small>(facultatif)</small></label>
+    <input id="description" autocomplete="off" maxlength="120">
+    <label for="fournisseur">Fournisseur</label>
+    <input id="fournisseur" autocomplete="off" maxlength="80" list="liste-fournisseurs">
+    <datalist id="liste-fournisseurs"></datalist>
+    <label for="prix">Prix unitaire <small>(CAD, avant taxes)</small></label>
+    <input id="prix" autocomplete="off" inputmode="decimal" placeholder="12,50">
+    <p class="erreur" id="erreur" role="alert"></p>
+    <div class="actions">
+      <button class="button" id="enregistrer">Ajouter</button>
+      <button class="lien" id="annuler" type="button" hidden>Annuler</button>
+    </div>
+  </form>
+
+  <section class="app" aria-labelledby="titre-liste">
+    <div class="top">
+      <h2 id="titre-liste">Liste des SKU</h2>
+      <span id="compte" aria-live="polite"></span>
+    </div>
+    <div class="outils">
+      <label for="recherche" class="sr">Rechercher un SKU</label>
+      <input id="recherche" type="search" placeholder="SKU ou description" autocomplete="off">
+      <label for="filtre" class="sr">Filtrer par fournisseur</label>
+      <select id="filtre"></select>
+    </div>
+    <p class="avis" id="avis" hidden><span id="avis-texte" role="status"></span> <button class="lien" id="retablir" type="button">Rétablir</button></p>
+    <table>
+      <thead><tr><th scope="col">SKU</th><th scope="col">Fournisseur</th><th scope="col" class="num">Prix unitaire</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
+      <tbody id="lignes"></tbody>
+    </table>
+    <p class="note" id="exemples" hidden>Les lignes marquées « exemple » sont fictives. <button class="lien" id="retirer-exemples" type="button">Retirer les exemples</button></p>
+    <p class="note" id="stockage">Enregistré dans ce navigateur seulement : la liste n’est pas partagée avec vos autres appareils.</p>
+  </section>
+</main>
+
+<footer class="band">
+  <span>Diamond</span>
+  <span>Preuve de concept</span>
+</footer>
+<script src="commun.js"></script>
+<script src="sku.js"></script>
+</body>
+</html>

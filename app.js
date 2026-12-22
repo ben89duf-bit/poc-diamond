@@ -11,17 +11,8 @@
   const filtres = ["Toutes", "Brouillon", "Envoyée", "Acceptée", "Refusée"];
   const $ = (id) => document.getElementById(id);
   const argent = new Intl.NumberFormat("fr-CA", { style: "currency", currency: "CAD", maximumFractionDigits: 0 });
-  // Recherche insensible aux accents et à la casse.
-  const normaliser = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
   let filtre = "Toutes";
-
-  const el = (tag, texte, classe) => {
-    const e = document.createElement(tag);
-    if (texte) e.textContent = texte;
-    if (classe) e.className = classe;
-    return e;
-  };
 
   const ligne = (s) => {
     const tr = el("tr");
