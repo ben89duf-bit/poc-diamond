@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<title>Diamond soumissions</title>
+<meta name="claude:search" content="Page d'accueil d'une preuve de concept de logiciel de gestion de soumissions (devis, quotes). Présente un aperçu interactif d'une liste de soumissions fictives, à filtrer par statut et à rechercher, puis les étapes d'une soumission. Noir, blanc et menthe, avec un diamant à facettes.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Preuve de concept d'un logiciel de gestion de soumissions.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 3h12l5 7-11 12L1 10z' fill='%2323b47e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="band">
+  <a class="logo" href="#accueil">
+    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M6 3h12l5 7-11 12L1 10z" fill="currentColor"/></svg>
+    Diamond
+  </a>
+  <nav aria-label="Navigation principale">
+    <a href="#soumissions">Soumissions</a>
+    <a href="#etapes">Étapes</a>
+  </nav>
+</header>
+
+<main id="accueil">
+  <section class="hero band">
+    <svg class="gem" viewBox="0 0 600 520" aria-hidden="true">
+      <path d="M150 0H300L200 170H0z" fill="#d9fbe7"/>
+      <path d="M300 0L200 170H400z" fill="#f1fff7"/>
+      <path d="M300 0H450L600 170H400z" fill="#8fe6b8"/>
+      <path d="M0 170H200L300 520z" fill="#9aecc0"/>
+      <path d="M200 170H400L300 520z" fill="#74d8a4"/>
+      <path d="M400 170H600L300 520z" fill="#4cbd86"/>
+    </svg>
+    <div class="intro">
+      <h1>Toutes vos soumissions au même endroit</h1>
+      <p>Préparez vos soumissions, envoyez-les à vos clients et voyez d’un coup d’œil lesquelles attendent une réponse.</p>
+      <a class="button" href="#etapes">Voir les étapes</a>
+    </div>
+
+    <div class="app" id="soumissions">
+      <div class="top">
+        <h2>Soumissions</h2>
+        <label for="recherche" class="sr">Rechercher une soumission</label>
+        <input id="recherche" type="search" placeholder="Client, projet ou numéro" autocomplete="off">
+      </div>
+      <div class="filters" id="filtres" role="group" aria-label="Filtrer par statut"></div>
+      <table>
+        <thead><tr><th scope="col">Numéro</th><th scope="col">Client</th><th scope="col" class="num">Montant</th><th scope="col">Statut</th></tr></thead>
+        <tbody id="lignes"></tbody>
+      </table>
+      <p class="total" aria-live="polite"><span id="compte"></span><strong id="total"></strong></p>
+      <p class="note">Données fictives, montants avant taxes.</p>
+    </div>
+  </section>
+
+  <section class="steps band" id="etapes">
+    <h2>De la demande à la réponse du client</h2>
+    <ol>
+      <li><h3>Préparer</h3><p>Choisir le client, décrire le projet et ajouter les articles avec leurs prix.</p></li>
+      <li><h3>Envoyer</h3><p>Remettre au client un document clair, avec les taxes et une date de validité.</p></li>
+      <li><h3>Suivre</h3><p>Repérer les soumissions sans réponse et relancer au bon moment.</p></li>
+      <li><h3>Conclure</h3><p>Noter l’acceptation ou le refus et garder l’historique de chaque client.</p></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="band">
+  <span>Diamond</span>
+  <span>Preuve de concept. Les étapes décrivent le fonctionnement prévu.</span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
